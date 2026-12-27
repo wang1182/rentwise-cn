@@ -182,8 +182,7 @@
       ["物业费", costs.propertyFee],
       ["网费", costs.internet],
       ["水电估算", costs.utilities],
-      ["交通月费", costs.transit],
-      ["通勤时间折算", costs.timeCost]
+      ["交通月费", costs.transit]
     ]
       .map(function (row) {
         return (
@@ -256,7 +255,7 @@
       "<small>/ 月</small></strong></div>" +
       '<div class="cost-sub"><span>挂牌房租 ' +
       S.formatYuan(costs.rent) +
-      "</span><span>含时间折算约 " +
+      "</span><span>含通勤时间约 " +
       S.formatYuan(costs.equivalentTotal) +
       "</span></div>" +
       "</div>" +
@@ -291,14 +290,14 @@
       '<div class="breakdown-sum breakdown-actual"><dt>实际月支出</dt><dd>' +
       S.formatYuan(costs.cashTotal) +
       "</dd></div>" +
-      '<div class="breakdown-extra"><dt>加：通勤时间折算</dt><dd>' +
+      '<div class="breakdown-extra"><dt>通勤时间折合</dt><dd>' +
       S.formatYuan(costs.timeCost) +
       "</dd></div>" +
-      '<div class="breakdown-sum"><dt>含时间折算的等值月成本</dt><dd>' +
+      '<div class="breakdown-sum"><dt>含通勤时间的参考月成本</dt><dd>' +
       S.formatYuan(costs.equivalentTotal) +
       "</dd></div>" +
       "</dl>" +
-      '<p class="formula-note">通勤时间折算 = ' +
+      '<p class="formula-note">通勤时间折合 = ' +
       listing.commuteMinutes +
       " 分钟 × " +
       state.settings.tripsPerDay +
@@ -308,7 +307,7 @@
       state.settings.hourlyValue +
       " 元/小时 ÷ 60 ≈ " +
       S.formatYuan(costs.timeCost) +
-      "。时间价值只用于参考账本，不进入匹配分，避免和通勤权重重复计权。</p>" +
+      "。它只用于估算参考月成本，不影响排名。</p>" +
       '<p class="formula-note">签约启动金 = 首月房租 ' +
       S.formatYuan(costs.rent) +
       " + 押金 " +
@@ -482,13 +481,13 @@
 
     rows.push(
       row(
-        "含时间折算（参考）",
+        "含通勤时间（参考）",
         selected.map(function (item) {
           return (
             '<span class="cell-strong">' +
             S.formatYuan(item.costs.equivalentTotal) +
             "</span>" +
-            '<span class="table-note">只作参考，不参与匹配分</span>'
+            '<span class="table-note">只作参考，不影响排名</span>'
           );
         })
       )

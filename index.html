@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="住得明白 RentWise：面向大学生、毕业生和异地就业年轻人的租房决策原型。算清实际月支出、含时间折算的参考成本、通勤代价和居住取舍。"
+      content="住得明白 RentWise：面向大学生、毕业生和异地就业年轻人的租房决策原型。算清实际月支出、通勤时间和居住取舍。"
     >
     <title>住得明白 RentWise · 租房决策原型 v0.1</title>
     <link
@@ -87,9 +87,9 @@
             </a>
           </div>
 
-          <aside class="receipt" aria-label="同一份预算的两本账，示例">
+          <aside class="receipt" aria-label="实际月支出与含通勤时间的参考月成本，示例">
             <div class="receipt-head">
-              <span>同一份预算，两本账</span>
+              <span>房租之外，还有通勤时间</span>
               <span class="receipt-stamp">示例</span>
             </div>
             <p class="receipt-property">晨光里 · 独卫单间</p>
@@ -115,15 +115,15 @@
               <strong>¥2,770</strong>
             </div>
             <div class="receipt-row receipt-row-time">
-              <span>加：通勤时间折算</span>
+              <span>通勤时间折合</span>
               <strong>¥411</strong>
             </div>
             <div class="receipt-total receipt-total-equivalent">
-              <span>等值月成本<small>含时间折算</small></span>
+              <span>参考月成本<small>加上通勤时间</small></span>
               <strong>¥3,181</strong>
             </div>
             <p class="receipt-foot">
-              按每小时 20 元、每天往返、每月 22 个工作日估算。费用分只看实际月支出；等值月成本只作参考。
+              按每小时 20 元、每天往返、每月 22 个工作日估算。实际月支出用于费用分；参考月成本只作参考。
             </p>
           </aside>
         </div>
@@ -136,8 +136,8 @@
             <h2 id="needs-title">不用填 20 个条件，<br class="br-desktop">先定两条底线，再调三个权重。</h2>
           </div>
           <p class="section-side">
-            改预算、通勤或优先级，推荐会立即重排；<br>
-            时间折算只更新参考账本。匹配分来自规则公式，不是 AI 置信度。
+            改预算、通勤或优先级，推荐会立即重排。<br>
+            “通勤时间每小时值多少钱”只作参考，不影响排名。
           </p>
         </div>
 
@@ -166,7 +166,7 @@
                     aria-describedby="budget-hint"
                   >
                 </span>
-                <span class="field-hint" id="budget-hint">不是“房租上限”，是房租、杂费、水电和交通的现金月支出</span>
+                <span class="field-hint" id="budget-hint">不是“房租上限”，是房租、杂费、水电和交通加起来的月支出</span>
               </label>
 
               <label class="field" for="commute">
@@ -190,7 +190,7 @@
               </label>
 
               <label class="field" for="hourly">
-                <span class="field-label">时间折算参考价</span>
+                <span class="field-label">通勤时间每小时值多少钱</span>
                 <span class="input-shell">
                   <span>¥</span>
                   <input
@@ -207,7 +207,7 @@
                   >
                   <span>/ 小时</span>
                 </span>
-                <span class="field-hint" id="hourly-hint">只更新参考账本，不参与匹配分排序，可调为 0</span>
+                <span class="field-hint" id="hourly-hint">只用来估算参考月成本，不影响排名；填 0 表示不计</span>
               </label>
             </div>
 
@@ -285,7 +285,7 @@
         <div class="listing-grid" id="listing-grid"></div>
 
         <p class="results-footnote">
-          匹配分 = 费用分、通勤分、居住品质分按你的权重加权。费用分只按实际月支出（房租、杂费、水电、交通）计算；含时间折算的等值月成本只作参考，不参与排序，避免和通勤权重重复计权。费用分和通勤分由规则计算，居住品质是主观演示分；它不是 AI 置信度，也不代表房源真实性。点击卡片里的“这笔账怎么算的”可以看费用明细。
+          匹配分 = 费用分、通勤分、居住品质分按你的权重加权。费用分只算实际月支出（房租、杂费、水电、交通）；通勤时间按小时折合成的参考月成本，只作参考、不参与排名，避免把通勤算两遍。费用分和通勤分由规则计算，居住品质是演示评分；它不是 AI 置信度，也不代表房源真实性。点开卡片里的“这笔账怎么算的”可以看费用明细。
         </p>
       </section>
 

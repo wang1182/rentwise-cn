@@ -14,7 +14,7 @@ function listingById(id) {
   return listing;
 }
 
-test("费用：晨光里分成实际月支出与含时间折算的参考账本", () => {
+test("费用：晨光里分成实际月支出与含通勤时间的参考月成本", () => {
   const costs = scoring.calculateCosts(listingById("chen-guang-li"), defaults);
 
   assert.equal(costs.timeCost, 411);
@@ -25,7 +25,7 @@ test("费用：晨光里分成实际月支出与含时间折算的参考账本",
   assert.equal(costs.upfront, 6000);
 });
 
-test("费用：时间价值只影响参考账本，不影响实际月支出、启动金、排序或达标判定", () => {
+test("费用：通勤时间每小时值多少钱只影响参考月成本，不影响实际月支出、启动金、排序或达标判定", () => {
   const listing = listingById("chen-guang-li");
   const noTimeValue = scoring.calculateCosts(listing, {
     ...defaults,
@@ -56,7 +56,7 @@ test("费用：时间价值只影响参考账本，不影响实际月支出、�
   assert.deepEqual(
     rankedAtZero.map((item) => [item.listing.id, item.score, item.withinBoth]),
     rankedAtForty.map((item) => [item.listing.id, item.score, item.withinBoth]),
-    "时间价值不应影响排序或双达标判定，避免和通勤权重重复计权"
+    "通勤时间每小时值多少钱不应影响排序或双达标判定，避免把通勤算两遍"
   );
 });
 

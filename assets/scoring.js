@@ -152,8 +152,8 @@
     var commuteMinutes = nonNegative(listing.commuteMinutes);
     var quality = clamp(nonNegative(listing.quality), 0, 100);
 
-    // 费用分只用实际现金月支出，不用“含时间折算的等值月成本”。
-    // 这样时间价值不会和独立的通勤权重重复计权。
+    // 费用分只用实际现金月支出，不用“含通勤时间的参考月成本”。
+    // 这样通勤时间不会被算两次：一次进费用分，一次进通勤分。
     // 预算等于实际月支出时费用项为 50 分；
     // 每省下预算的 10% 加 10 分，每超出预算的 10% 扣 10 分。
     var costScore = clamp(150 - (100 * costs.cashTotal) / settings.budget, 0, 100);
