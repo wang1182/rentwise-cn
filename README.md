@@ -108,6 +108,8 @@ npm test
 │   └── scoring.test.js         # Node 内置测试
 ├── docs/
 │   ├── 项目一页纸.md            # 定位、痛点、方案、验证与分工
+│   ├── 项目说明.md              # 检查点 3 用项目说明（100 字以上）
+│   ├── 每周进度.md              # 最近两周每周进度草稿
 │   ├── checkpoint-1.md         # 检查点 1 材料说明
 │   ├── open-source-scan.md     # GitHub 同类项目调研
 │   ├── openi-resource-scan.md  # 启智 OpenI 数据集 / 算力 / 大模型调研
@@ -151,6 +153,13 @@ npm test
 ## 检查点 1 · 开工
 
 本仓库已公开，在线演示：<https://wang1182.github.io/rentwise-cn/>。检查点表单的“进度材料链接”可以直接填写：<https://github.com/wang1182/rentwise-cn>。`v0.1` 形成了一份可提交的进度材料：可运行原型、项目一页纸、开源调研、验证计划和 AI 工作日志。材料与检查点要求的对应关系见 [`docs/checkpoint-1.md`](docs/checkpoint-1.md)。
+
+## 检查点 3 · 材料草稿
+
+- 项目说明（解决什么问题 / 怎么做的 / 用了哪些技术 / 做到哪一步，超过 100 字）：[`docs/项目说明.md`](docs/项目说明.md)
+- 最近两周每周进度：[`docs/每周进度.md`](docs/每周进度.md)
+
+项目说明是按 2026-12-27 的真实进度写的；到检查点 3 提交前，如果项目继续推进，请更新“做到哪一步”和“用了哪些技术”。
 
 ## 说明
 
