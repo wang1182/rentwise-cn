@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="住得明白 RentWise：面向大学生、毕业生和异地就业年轻人的租房决策原型。算清实际月支出、含时间折算的参考成本、通勤代价和居住取舍。"
+    >
+    <title>住得明白 RentWise · 租房决策原型 v0.1</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23103D32'/%3E%3Cpath d='M14 31 32 15l18 16v17a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3Z' fill='none' stroke='%23D4F28A' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M26 51V36h12v15' fill='none' stroke='%23D4F28A' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E"
+    >
+    <link rel="stylesheet" href="assets/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="住得明白 RentWise，回到页面顶部">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path
+                d="M4.8 15.4 16 5.8l11.2 9.6v10a1.7 1.7 0 0 1-1.7 1.7H6.5a1.7 1.7 0 0 1-1.7-1.7v-10Z"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M12 27v-8.5h8V27"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-name">住得明白</span>
+          <span class="brand-en">RentWise</span>
+        </a>
+
+        <div class="header-right">
+          <nav class="top-nav" aria-label="页面导航">
+            <a href="#needs">算账</a>
+            <a href="#results">推荐</a>
+            <a href="#compare">对比</a>
+            <a href="#checklist">看房</a>
+          </nav>
+          <span class="status-chip"><span class="status-dot"></span>v0.1 开工原型</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="hero-eyebrow">
+              <span class="eyebrow-line"></span>
+              垂直租房决策智能体 · 开工原型
+            </p>
+            <h1 id="hero-title">
+              住得明白，<br>
+              <span class="hl">再决定住哪里。</span>
+            </h1>
+            <p class="hero-lead">
+              把房租、杂费、通勤时间和居住取舍放到一张桌上。
+              <strong>不是替你看更多房</strong>，而是告诉你：这套为什么适合你，代价是什么。
+            </p>
+            <div class="hero-chips" aria-label="原型能力">
+              <span>实际月支出</span>
+              <span>可解释推荐</span>
+              <span>看房核验清单</span>
+            </div>
+            <a class="hero-cta" href="#needs">
+              开始算一笔账
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M4 10h12M11 5l5 5-5 5"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <aside class="receipt" aria-label="同一份预算的两本账，示例">
+            <div class="receipt-head">
+              <span>同一份预算，两本账</span>
+              <span class="receipt-stamp">示例</span>
+            </div>
+            <p class="receipt-property">晨光里 · 独卫单间</p>
+            <div class="receipt-row">
+              <span>挂牌月租</span>
+              <strong>¥2,400</strong>
+            </div>
+            <div class="receipt-row receipt-row-small">
+              <span>物业 + 网费</span>
+              <strong>¥130</strong>
+            </div>
+            <div class="receipt-row receipt-row-small">
+              <span>水电估算</span>
+              <strong>¥120</strong>
+            </div>
+            <div class="receipt-row receipt-row-small">
+              <span>交通月费</span>
+              <strong>¥120</strong>
+            </div>
+            <div class="receipt-rule"></div>
+            <div class="receipt-total receipt-total-cash">
+              <span>实际月支出</span>
+              <strong>¥2,770</strong>
+            </div>
+            <div class="receipt-row receipt-row-time">
+              <span>加：通勤时间折算</span>
+              <strong>¥411</strong>
+            </div>
+            <div class="receipt-total receipt-total-equivalent">
+              <span>等值月成本<small>含时间折算</small></span>
+              <strong>¥3,181</strong>
+            </div>
+            <p class="receipt-foot">
+              按每小时 20 元、每天往返、每月 22 个工作日估算。费用分只看实际月支出；等值月成本只作参考。
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="needs container" id="needs" aria-labelledby="needs-title">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker"><span>01</span> 先说你的底线和偏好</p>
+            <h2 id="needs-title">不用填 20 个条件，<br class="br-desktop">先定两条底线，再调三个权重。</h2>
+          </div>
+          <p class="section-side">
+            改预算、通勤或优先级，推荐会立即重排；<br>
+            时间折算只更新参考账本。匹配分来自规则公式，不是 AI 置信度。
+          </p>
+        </div>
+
+        <div class="needs-panel">
+          <form id="needs-form" novalidate>
+            <div class="form-header">
+              <div class="form-title">你的租房条件</div>
+              <button type="button" class="text-btn" id="reset-btn">恢复默认条件</button>
+            </div>
+
+            <div class="field-grid">
+              <label class="field" for="budget">
+                <span class="field-label">实际月支出上限</span>
+                <span class="input-shell">
+                  <span>¥</span>
+                  <input
+                    id="budget"
+                    name="budget"
+                    type="number"
+                    min="1000"
+                    max="20000"
+                    step="100"
+                    inputmode="numeric"
+                    value="3500"
+                    autocomplete="off"
+                    aria-describedby="budget-hint"
+                  >
+                </span>
+                <span class="field-hint" id="budget-hint">不是“房租上限”，是房租、杂费、水电和交通的现金月支出</span>
+              </label>
+
+              <label class="field" for="commute">
+                <span class="field-label">单程通勤上限</span>
+                <span class="input-shell">
+                  <input
+                    id="commute"
+                    name="commute"
+                    type="number"
+                    min="5"
+                    max="120"
+                    step="1"
+                    inputmode="numeric"
+                    value="40"
+                    autocomplete="off"
+                    aria-describedby="commute-hint"
+                  >
+                  <span>分钟</span>
+                </span>
+                <span class="field-hint" id="commute-hint">从家门到工位 / 教室门到门</span>
+              </label>
+
+              <label class="field" for="hourly">
+                <span class="field-label">时间折算参考价</span>
+                <span class="input-shell">
+                  <span>¥</span>
+                  <input
+                    id="hourly"
+                    name="hourly"
+                    type="number"
+                    min="0"
+                    max="150"
+                    step="1"
+                    inputmode="numeric"
+                    value="20"
+                    autocomplete="off"
+                    aria-describedby="hourly-hint"
+                  >
+                  <span>/ 小时</span>
+                </span>
+                <span class="field-hint" id="hourly-hint">只更新参考账本，不参与匹配分排序，可调为 0</span>
+              </label>
+            </div>
+
+            <div class="priority-block">
+              <div class="priority-head">
+                <span class="field-label">你最在意什么？</span>
+                <span class="priority-help">数值越高，权重越大；0 表示不在意</span>
+              </div>
+
+              <div class="priority-grid">
+                <label class="priority" for="priority-cost">
+                  <span class="priority-title">费用 <output id="priority-cost-value" for="priority-cost">5</output></span>
+                  <input
+                    id="priority-cost"
+                    type="range"
+                    min="0"
+                    max="5"
+                    step="1"
+                    value="5"
+                    aria-label="费用在意程度，0 到 5"
+                  >
+                  <span class="priority-foot"><span>能省则省</span><strong id="weight-cost">41.7%</strong></span>
+                </label>
+
+                <label class="priority" for="priority-commute">
+                  <span class="priority-title">通勤 <output id="priority-commute-value" for="priority-commute">4</output></span>
+                  <input
+                    id="priority-commute"
+                    type="range"
+                    min="0"
+                    max="5"
+                    step="1"
+                    value="4"
+                    aria-label="通勤在意程度，0 到 5"
+                  >
+                  <span class="priority-foot"><span>少花时间在路上</span><strong id="weight-commute">33.3%</strong></span>
+                </label>
+
+                <label class="priority" for="priority-quality">
+                  <span class="priority-title">居住品质 <output id="priority-quality-value" for="priority-quality">3</output></span>
+                  <input
+                    id="priority-quality"
+                    type="range"
+                    min="0"
+                    max="5"
+                    step="1"
+                    value="3"
+                    aria-label="居住品质在意程度，0 到 5"
+                  >
+                  <span class="priority-foot"><span>住得舒服、独立</span><strong id="weight-quality">25.0%</strong></span>
+                </label>
+              </div>
+            </div>
+
+            <p class="demo-note">
+              <span class="note-icon" aria-hidden="true">i</span>
+              当前通勤目的地固定为“软件园（演示点）”，6 套房源的时间、费用和品质评分均为虚构演示数据。
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <section class="results container" id="results" aria-labelledby="results-title">
+        <div class="section-head results-head">
+          <div>
+            <p class="section-kicker"><span>02</span> 再看为什么</p>
+            <h2 id="results-title">推荐不是一句“猜你喜欢”。</h2>
+          </div>
+          <div class="summary-card" aria-live="polite">
+            <p id="summary-count">正在计算推荐…</p>
+            <p id="summary-pick"></p>
+          </div>
+        </div>
+
+        <div class="listing-grid" id="listing-grid"></div>
+
+        <p class="results-footnote">
+          匹配分 = 费用分、通勤分、居住品质分按你的权重加权。费用分只按实际月支出（房租、杂费、水电、交通）计算；含时间折算的等值月成本只作参考，不参与排序，避免和通勤权重重复计权。费用分和通勤分由规则计算，居住品质是主观演示分；它不是 AI 置信度，也不代表房源真实性。点击卡片里的“这笔账怎么算的”可以看费用明细。
+        </p>
+      </section>
+
+      <section class="compare container" id="compare" aria-labelledby="compare-title">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker"><span>03</span> 把取舍放在同一张表</p>
+            <h2 id="compare-title">最多 3 套，横向看清。</h2>
+          </div>
+          <p class="section-side" id="selection-status" aria-live="polite"></p>
+        </div>
+        <div class="compare-panel" id="compare-wrap"></div>
+      </section>
+
+      <section class="checklist" id="checklist" aria-labelledby="checklist-title">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker"><span>04</span> 看房时别只看装修</p>
+            <h2 id="checklist-title">签约前，逐项问清楚。</h2>
+          </div>
+          <div class="checklist-meter">
+            <span>已核对 <strong id="checklist-count">0</strong> / 8 项</span>
+            <div class="meter" aria-hidden="true"><span id="checklist-bar"></span></div>
+          </div>
+        </div>
+
+        <div class="checklist-grid" id="checklist-grid">
+          <label class="check-item">
+            <input type="checkbox" name="checklist">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-copy">
+              <strong>产权与身份</strong>
+              <span>核对房东身份证、房产证 / 不动产权证；转租要看到原房东的书面同意。</span>
+            </span>
+          </label>
+
+          <label class="check-item">
+            <input type="checkbox" name="checklist">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-copy">
+              <strong>费用清单</strong>
+              <span>问清水电单价（民用 / 商用）、物业、网费、取暖或空调费、服务费，并写进合同。</span>
+            </span>
+          </label>
+
+          <label class="check-item">
+            <input type="checkbox" name="checklist">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-copy">
+              <strong>押金与退租</strong>
+              <span>确认押几付几、退押条件、扣款标准、提前退租条款，交房时拍照留底。</span>
+            </span>
+          </label>
+
+          <label class="check-item">
+            <input type="checkbox" name="checklist">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-copy">
+              <strong>电路、燃气与安全</strong>
+              <span>检查电路、燃气、热水器、门窗锁和消防通道；顶楼、隔断房和群租重点看。</span>
+            </span>
+          </label>
+
+          <label class="check-item">
+            <input type="checkbox" name="checklist">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-copy">
+              <strong>采光与噪音</strong>
+              <span>尽量白天和晚上各看一次；留意马路、电梯、邻居和装修噪音，以及房间朝向。</span>
+            </span>
+          </label>
+
+          <label class="check-item">
+            <input type="checkbox" name="checklist">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-copy">
+              <strong>通勤实测</strong>
+              <span>工作日早晚高峰实测门到门时间，不只看地图直线距离或非高峰导航。</span>
+            </span>
+          </label>
+
+          <label class="check-item">
+            <input type="checkbox" name="checklist">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-copy">
+              <strong>卫生与潮气</strong>
+              <span>检查下水、墙面霉斑、蟑螂痕迹、通风和潮气，尤其留意卫生间和厨房。</span>
+            </span>
+          </label>
+
+          <label class="check-item">
+            <input type="checkbox" name="checklist">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-copy">
+              <strong>合同与交房留证</strong>
+              <span>逐页拍照合同和交房清单，确认收款账户与房东一致，口头承诺写进补充条款。</span>
+            </span>
+          </label>
+        </div>
+
+        <p class="checklist-note">
+          这里只帮你记住要问什么，不代表已经在现实中核验。勾选状态仅保存在当前页面，刷新后重置。
+        </p>
+      </section>
+
+      <section class="boundary container" aria-labelledby="boundary-title">
+        <div class="boundary-card">
+          <div class="boundary-copy">
+            <p class="section-kicker light"><span>05</span> 原型的边界</p>
+            <h2 id="boundary-title">能演示，<br>不等于已经做完。</h2>
+            <p>这一版只证明“决策内核”能跑起来。真实的 AI 理解、房源数据和用户验证，留给下一步。</p>
+          </div>
+
+          <div class="boundary-grid">
+            <div class="boundary-col">
+              <span class="badge done">已能跑</span>
+              <ul>
+                <li>费用核算</li>
+                <li>偏好排序</li>
+                <li>对比表</li>
+                <li>看房清单</li>
+              </ul>
+            </div>
+            <div class="boundary-col">
+              <span class="badge demo">是示例</span>
+              <ul>
+                <li>6 套房源</li>
+                <li>通勤时间</li>
+                <li>居住品质分</li>
+                <li>通勤目的地</li>
+              </ul>
+            </div>
+            <div class="boundary-col">
+              <span class="badge todo">未接入</span>
+              <ul>
+                <li>大模型对话</li>
+                <li>截图识别</li>
+                <li>真实房源 / 地图</li>
+                <li>真实用户验证</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-brand">住得明白 <span>RentWise</span></p>
+          <p>v0.1 开工原型 · 用一套可复现的账，先回答“值不值得去看”。</p>
+        </div>
+        <p class="footer-note">所有示例数据均为虚构，不构成租房建议。完整说明见 README 与 docs。</p>
+      </div>
+    </footer>
+
+    <script src="assets/listings.js"></script>
+    <script src="assets/scoring.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>
