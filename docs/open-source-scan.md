@@ -42,4 +42,4 @@
 
 ## 名称调研
 
-GitHub 上名为 `RentWise` 的公开仓库有多个，包括公寓管理、前端、数据库和 AI Agent 等不同用途。展示名“住得明白 RentWise”可以保留，但建议仓库名使用 `rentwise-cn`，避免和同名项目混淆。账号 `wang1182` 下尚未创建 `rentwise-cn`。
+GitHub 上名为 `RentWise` 的公开仓库有多个，包括公寓管理、前端、数据库和 AI Agent 等不同用途。展示名“住得明白 RentWise”可以保留，仓库名使用 `rentwise-cn` 以避免和同名项目混淆。账号 `wang1182` 下已创建公开仓库 [`rentwise-cn`](https://github.com/wang1182/rentwise-cn)。

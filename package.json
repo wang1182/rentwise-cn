@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "description": "住得明白 RentWise：面向年轻人的可解释租房决策原型",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wang1182/rentwise-cn.git"
+  },
   "scripts": {
     "test": "node --test tests/"
   }
