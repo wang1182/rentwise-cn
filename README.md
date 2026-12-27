@@ -7,6 +7,8 @@
 
 GitHub 仓库：[wang1182/rentwise-cn](https://github.com/wang1182/rentwise-cn)
 
+在线演示：<https://wang1182.github.io/rentwise-cn/>
+
 ![住得明白 RentWise 原型桌面端](docs/screenshots/prototype-desktop.png)
 
 ## 现在能运行什么
@@ -148,7 +150,7 @@ npm test
 
 ## 检查点 1 · 开工
 
-本仓库已公开，检查点表单的“进度材料链接”可以直接填写：<https://github.com/wang1182/rentwise-cn>。`v0.1` 形成了一份可提交的进度材料：可运行原型、项目一页纸、开源调研、验证计划和 AI 工作日志。材料与检查点要求的对应关系见 [`docs/checkpoint-1.md`](docs/checkpoint-1.md)。
+本仓库已公开，在线演示：<https://wang1182.github.io/rentwise-cn/>。检查点表单的“进度材料链接”可以直接填写：<https://github.com/wang1182/rentwise-cn>。`v0.1` 形成了一份可提交的进度材料：可运行原型、项目一页纸、开源调研、验证计划和 AI 工作日志。材料与检查点要求的对应关系见 [`docs/checkpoint-1.md`](docs/checkpoint-1.md)。
 
 ## 说明
 
